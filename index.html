@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer - Complete Technical Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #2980b9;
+            font-size: 1.8em;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #27ae60;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #e3f2fd;
+        }
+        .code {
+            background: #2c3e50;
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin: 15px 0;
+            overflow-x: auto;
+            border-left: 4px solid #3498db;
+        }
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            color: #856404;
+        }
+        .highlight {
+            background: #d4edda;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #155724;
+            font-weight: 600;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            color: #7f8c8d;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 2px;
+        }
+        .badge-blue { background: #3498db; color: white; }
+        .badge-green { background: #27ae60; color: white; }
+        .badge-orange { background: #e67e22; color: white; }
+        .badge-purple { background: #9b59b6; color: white; }
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .workflow-step {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        .workflow-step strong {
+            font-size: 1.1em;
+        }
+        @media print {
+            body { background: white; }
+            .container { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 AI RESUME ANALYZER</h1>
+        <p class="subtitle">Complete Technical Architecture & Implementation Guide</p>
+        
+        <div class="note">
+            <strong>Project Overview:</strong> An AI-powered web application that analyzes resume PDFs, extracts structured information using Natural Language Processing (NLP), predicts suitable job fields based on detected skills, and provides personalized course recommendations. Built with Python, Streamlit, spaCy, MySQL, and Plotly.
+        </div>
+
+        <h2>📚 1. CORE TECHNOLOGIES & LIBRARIES</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Technology</th>
+                    <th>Purpose in Project</th>
+                    <th>Detailed Explanation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge badge-blue">Streamlit</span></td>
+                    <td>Web Application Framework</td>
+                    <td>Python library for creating data apps without HTML/CSS. Handles file uploads, buttons, charts, and interactive elements.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-green">spaCy</span></td>
+                    <td>NLP & Entity Recognition</td>
+                    <td>Industrial-strength NLP library using "en_core_web_sm" model to identify PERSON entities (names) in text.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-orange">PDFMiner3</span></td>
+                    <td>PDF Text Extraction</td>
+                    <td>Extracts readable text from PDF files. Converts resume PDFs into plain text for processing.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-purple">PyMySQL</span></td>
+                    <td>Database Connectivity</td>
+                    <td>Connects Python to MySQL database. Stores and retrieves user data, resume scores, and analytics.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-blue">Plotly Express</span></td>
+                    <td>Data Visualization</td>
+                    <td>Creates interactive charts and graphs. Used in admin dashboard for pie charts showing user statistics.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-green">NLTK</span></td>
+                    <td>Text Processing</td>
+                    <td>Natural Language Toolkit. Downloads stopwords (common words like "the", "is", "and") for text analysis.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-orange">Pillow (PIL)</span></td>
+                    <td>Image Processing</td>
+                    <td>Opens and displays logo images. Used for branding and UI enhancement.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-purple">Base64</span></td>
+                    <td>Data Encoding</td>
+                    <td>Encodes binary data to ASCII text format. Used for PDF preview and CSV download functionality.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-blue">Regex (re)</span></td>
+                    <td>Pattern Matching</td>
+                    <td>Regular expressions for extracting emails and phone numbers using specific patterns.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>🗄️ 2. DATABASE ARCHITECTURE (MySQL)</h2>
+        
+        <h3>2.1 Connection Setup</h3>
+        <div class="code">
+connection = pymysql.connect(
+    host='localhost',
+    user='avi',
+    password='1234',
+    db='cv'
+)
+cursor = connection.cursor()
+        </div>
+        <div class="note">
+            <strong>Explanation:</strong> <span class="highlight">host='localhost'</span> = database runs on local computer, 
+            <span class="highlight">user='avi', password='1234'</span> = login credentials, 
+            <span class="highlight">db='cv'</span> = database name 'cv' (Curriculum Vitae)
+        </div>
+
+        <h3>2.2 Table Structure: user_data</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Column Name</th>
+                    <th>Data Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>ID</td><td>INT (Auto)</td><td>Unique identifier for each record</td></tr>
+                <tr><td>Name</td><td>VARCHAR(500)</td><td>Candidate name extracted from resume</td></tr>
+                <tr><td>Email_ID</td><td>VARCHAR(500)</td><td>Email address extracted using regex</td></tr>
+                <tr><td>resume_score</td><td>VARCHAR(8)</td><td>Quality score from 0-100 based on resume completeness</td></tr>
+                <tr><td>Timestamp</td><td>VARCHAR(50)</td><td>Date and time when resume was analyzed</td></tr>
+                <tr><td>Page_no</td><td>VARCHAR(5)</td><td>Number of pages in resume (1, 2, 3+)</td></tr>
+                <tr><td>Predicted_Field</td><td>BLOB</td><td>Job field prediction: Data Science, Web Dev, etc.</td></tr>
+                <tr><td>User_level</td><td>BLOB</td><td>Experience level: Fresher (1 page), Intermediate (2 pages), Experienced (3+)</td></tr>
+                <tr><td>Actual_skills</td><td>BLOB</td><td>List of skills found in resume</td></tr>
+                <tr><td>Recommended_skills</td><td>BLOB</td><td>Skills suggested by system to add</td></tr>
+                <tr><td>Recommended_courses</td><td>BLOB</td><td>Course suggestions based on predicted field</td></tr>
+            </tbody>
+        </table>
+
+        <h3>2.3 SQL Operations Explained</h3>
+        <div class="code">
+# Create database if it doesn't exist
+CREATE DATABASE IF NOT EXISTS CV;
+
+# Create table with all columns
+CREATE TABLE IF NOT EXISTS user_data (
+    ID INT NOT NULL AUTO_INCREMENT,
+    Name varchar(500) NOT NULL,
+    ...
+    PRIMARY KEY (ID)
+);
+
+# Insert new record
+INSERT INTO user_data VALUES (0, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+        </div>
+        <div class="note">
+            <strong>Explanation:</strong> %s = placeholder for values. cursor.execute() runs the query. connection.commit() saves data to database.
+        </div>
+
+        <h2>📄 3. RESUME PARSING ENGINE (NLP)</h2>
+        
+        <h3>3.1 PDF Text Extraction Process</h3>
+        <ol>
+            <li><strong>PDFResourceManager()</strong> → Handles PDF resources (fonts, images, etc.)</li>
+            <li><strong>StringIO()</strong> → Creates temporary text buffer in memory</li>
+            <li><strong>TextConverter()</strong> → Converts PDF content to plain text</li>
+            <li><strong>PDFPageInterpreter()</strong> → Processes each page of the PDF</li>
+            <li><strong>process_page()</strong> → Performs actual text extraction</li>
+        </ol>
+        
+        <div class="code">
+resource_manager = PDFResourceManager()
+fake_file_handle = io.StringIO()
+converter = TextConverter(resource_manager, fake_file_handle, laparams=LAParams())
+page_interpreter = PDFPageInterpreter(resource_manager, converter)
+
+with open(self.resume_file, 'rb') as fh:
+    for page in PDFPage.get_pages(fh, caching=True, check_extractable=True):
+        page_interpreter.process_page(page)
+    text = fake_file_handle.getvalue()
+        </div>
+
+        <h3>3.2 Name Extraction (NER - Named Entity Recognition)</h3>
+        <div class="code">
+doc = nlp(text)  # Analyze text using spaCy model
+for ent in doc.ents:  # Check each entity
+    if ent.label_ == "PERSON":  # If it's a person
+        name = ent.text.strip()
+        if 2 <= len(name.split()) <= 4:  # Must be 2-4 words
+            return name
+        </div>
+        <div class="note">
+            <strong>Explanation:</strong> The <span class="highlight">en_core_web_sm</span> spaCy model analyzes text and identifies entities. 
+            <span class="highlight">ent.label_ == "PERSON"</span> means this entity is a person's name. 
+            Validation: Name should be 2-4 words (First + Last name, or First + Middle + Last).
+        </div>
+
+        <h3>3.3 Email Extraction (Regex Pattern)</h3>
+        <div class="code">
+Pattern: r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Part</th>
+                    <th>Pattern</th>
+                    <th>Explanation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Word Boundary</td><td>\b</td><td>Marks start/end of word</td></tr>
+                <tr><td>Username</td><td>[A-Za-z0-9._%+-]+</td><td>Letters, numbers, dots, underscores, etc.</td></tr>
+                <tr><td>@ Symbol</td><td>@</td><td>Separator between username and domain</td></tr>
+                <tr><td>Domain</td><td>[A-Za-z0-9.-]+</td><td>Domain name (gmail, yahoo, etc.)</td></tr>
+                <tr><td>Dot</td><td>\.</td><td>Dot separator</td></tr>
+                <tr><td>TLD</td><td>[A-Z|a-z]{2,}</td><td>Top-level domain: .com, .in, .org (minimum 2 characters)</td></tr>
+            </tbody>
+        </table>
+
+        <h3>3.4 Phone Number Extraction</h3>
+        <div class="code">
+# Pattern 1: +91 format (India)
+r'\+91\s?\d{10}'      → +91 8127123913 or +918127123913
+
+# Pattern 2: Simple 10 digit
+r'\b\d{10}\b'         → 8127123913
+
+# Pattern 3: US format
+r'\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}'  → (123) 456-7890
+        </div>
+
+        <h2>🧠 4. AI/ML COMPONENTS</h2>
+        
+        <h3>4.1 Field Prediction (Rule-Based Classification)</h3>
+        <div class="note">
+            <strong>Logic:</strong> Predict job field based on skills found in resume. 
+            Uses <span class="highlight">Keyword Matching</span> technique - simple but effective classification.
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Keywords (Skills)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="badge badge-blue">Data Science</span></td><td>tensorflow, keras, pytorch, machine learning, deep learning, flask, streamlit</td></tr>
+                <tr><td><span class="badge badge-green">Web Development</span></td><td>react, django, node js, php, laravel, javascript, angular, html, css, mern</td></tr>
+                <tr><td><span class="badge badge-orange">Android Dev</span></td><td>android, flutter, kotlin, xml, kivy, java</td></tr>
+                <tr><td><span class="badge badge-purple">iOS Dev</span></td><td>ios, swift, xcode, cocoa, cocoa touch</td></tr>
+                <tr><td><span class="badge badge-blue">UI/UX Design</span></td><td>figma, adobe xd, sketch, ui, ux, prototyping, wireframes</td></tr>
+            </tbody>
+        </table>
+
+        <h3>4.2 Experience Level Detection</h3>
+        <div class="code">
+if resume_data['no_of_pages'] == 1:
+    cand_level = "Fresher"           # 1 page = Entry level
+    color = "#d73b5c"                # Red color
+    
+elif resume_data['no_of_pages'] == 2:
+    cand_level = "Intermediate"      # 2 pages = Mid level
+    color = "#1ed760"                # Green color
+    
+elif resume_data['no_of_pages'] >= 3:
+    cand_level = "Experienced"       # 3+ pages = Senior level
+    color = "#fba171"                # Orange color
+        </div>
+        <div class="note">
+            <strong>Explanation:</strong> Determines experience level based on resume length (number of pages). 
+            Assumption: Detailed resume = more experience.
+        </div>
+
+        <h3>4.3 Resume Scoring Algorithm (Total 100 Points)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Points</th>
+                    <th>Check Method</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Career Objective</td><td>20</td><td>'Objective' in resume_text</td></tr>
+                <tr><td>Declaration</td><td>20</td><td>'Declaration' in resume_text</td></tr>
+                <tr><td>Hobbies/Interests</td><td>20</td><td>'Hobbies' or 'Interests' in text</td></tr>
+                <tr><td>Achievements</td><td>20</td><td>'Achievements' in resume_text</td></tr>
+                <tr><td>Projects</td><td>20</td><td>'Projects' in resume_text</td></tr>
+            </tbody>
+        </table>
+        <div class="note">
+            <strong>Visual Elements:</strong> st.progress() shows animated progress bar. st.balloons() displays success celebration animation.
+        </div>
+
+        <h2>🎨 5. STREAMLIT UI COMPONENTS</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Code</th>
+                    <th>Function</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Page Config</td><td>st.set_page_config()</td><td>Set browser tab title and icon</td></tr>
+                <tr><td>Title</td><td>st.title()</td><td>Display main heading</td></tr>
+                <tr><td>Sidebar</td><td>st.sidebar.selectbox()</td><td>Navigation menu on side</td></tr>
+                <tr><td>File Upload</td><td>st.file_uploader('Choose Resume', type=['pdf'])</td><td>Button to select PDF file</td></tr>
+                <tr><td>Spinner</td><td>st.spinner('Uploading...')</td><td>Show loading indicator</td></tr>
+                <tr><td>Success</td><td>st.success('Hello ' + name)</td><td>Display green success message</td></tr>
+                <tr><td>Progress</td><td>st.progress(percent)</td><td>Show completion percentage</td></tr>
+                <tr><td>Balloons</td><td>st.balloons()</td><td>Celebration animation on success</td></tr>
+                <tr><td>Tags</td><td>st_tags()</td><td>Display skills as colorful chips</td></tr>
+                <tr><td>Slider</td><td>st.slider('Choose...', 1, 10, 5)</td><td>Select number by sliding</td></tr>
+                <tr><td>Video</td><td>st.video(video_link)</td><td>Embed YouTube video</td></tr>
+                <tr><td>Dataframe</td><td>st.dataframe(df)</td><td>Display Excel-like table</td></tr>
+                <tr><td>Markdown</td><td>st.markdown(html, unsafe_allow_html=True)</td><td>Custom HTML/CSS styling</td></tr>
+            </tbody>
+        </table>
+
+        <h3>5.1 PDF Display Technique</h3>
+        <div class="code">
+with open(file_path, "rb") as f:
+    base64_pdf = base64.b64encode(f.read()).decode('utf-8')
+
+pdf_display = f'<iframe src="data:application/pdf;base64,{base64_pdf}" width="700" height="1000">'
+st.markdown(pdf_display, unsafe_allow_html=True)
+        </div>
+        <div class="note">
+            <strong>Explanation:</strong> Convert PDF file to base64 (binary → text), then embed in HTML iframe. 
+            <span class="highlight">unsafe_allow_html=True</span> allows Streamlit to render custom HTML.
+        </div>
+
+        <h2>📚 6. COURSE RECOMMENDATION SYSTEM</h2>
+        
+        <h3>6.1 Content-Based Filtering</h3>
+        <div class="note">
+            <strong>Logic:</strong> Select courses from predefined list based on predicted job field. 
+            Uses <span class="highlight">Content-Based Recommendation</span> - suggests based on user profile.
+        </div>
+
+        <h3>6.2 Randomization + User Choice</h3>
+        <div class="code">
+random.shuffle(course_list)  # Randomize course order
+
+no_of_reco = st.slider('Choose Number of Course Recommendations:', 1, 10, 5)
+# User selects: minimum 1, maximum 10, default 5
+
+for c_name, c_link in course_list[:no_of_reco]:
+    st.markdown(f"[{c_name}]({c_link})")  # Clickable link
+    rec_course.append(c_name)
+        </div>
+
+        <h2>👨‍💼 7. ADMIN DASHBOARD</h2>
+        
+        <h3>7.1 Authentication</h3>
+        <div class="code">
+if ad_user == 'Avi1229p' and ad_password == 'Avi1229p@':
+    st.success("Welcome Dr Avi !")
+else:
+    st.error("Wrong ID & Password Provided")
+        </div>
+        <div class="note">
+            Simple hardcoded authentication for demo purposes. Production apps should use hashed passwords and database comparison.
+        </div>
+
+        <h3>7.2 Analytics Features</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Implementation</th>
+                    <th>Function</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>User Data Table</td><td>pd.DataFrame() + st.dataframe()</td><td>Display all user submissions</td></tr>
+                <tr><td>CSV Export</td><td>base64.b64encode() + download link</td><td>Download data as CSV file</td></tr>
+                <tr><td>Pie Chart 1</td><td>px.pie(title='Predicted Field')</td><td>Show which field users selected</td></tr>
+                <tr><td>Pie Chart 2</td><td>px.pie(title='User Level')</td><td>Show experience level distribution</td></tr>
+                <tr><td>SQL Queries</td><td>pd.read_sql(query, connection)</td><td>Load data from database to pandas</td></tr>
+            </tbody>
+        </table>
+
+        <h2>⚙️ 8. PROJECT WORKFLOW</h2>
+        
+        <div class="workflow-step">
+            <strong>Step 1:</strong> User uploads PDF resume → st.file_uploader()
+        </div>
+        <div class="workflow-step">
+            <strong>Step 2:</strong> PDF saved to Uploaded_Resumes/ folder
+        </div>
+        <div class="workflow-step">
+            <strong>Step 3:</strong> ResumeParser extracts: Name (spaCy NER), Email (Regex), Phone (Regex), Skills (Keyword matching)
+        </div>
+        <div class="workflow-step">
+            <strong>Step 4:</strong> Skills matched against predefined categories → Field prediction
+        </div>
+        <div class="workflow-step">
+            <strong>Step 5:</strong> Resume scored based on content (Objective, Declaration, Hobbies, Achievements, Projects)
+        </div>
+        <div class="workflow-step">
+            <strong>Step 6:</strong> Course recommendations based on predicted field
+        </div>
+        <div class="workflow-step">
+            <strong>Step 7:</strong> Data saved to MySQL database
+        </div>
+        <div class="workflow-step">
+            <strong>Step 8:</strong> Admin dashboard shows analytics (Pie charts, User data, CSV export)
+        </div>
+
+        <h2>🔧 9. KEY FUNCTIONS & CLASSES</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>File</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>ResumeParser (Class)</td><td>parser</td><td>Main engine - extracts data from PDF</td></tr>
+                <tr><td>get_extracted_data()</td><td>parser</td><td>Main extraction method - orchestrates all extraction functions</td></tr>
+                <tr><td>_extract_name()</td><td>parser</td><td>Name extraction using spaCy NER + fallback logic</td></tr>
+                <tr><td>_extract_email()</td><td>parser</td><td>Email extraction using regex pattern matching</td></tr>
+                <tr><td>_extract_phone()</td><td>parser</td><td>Phone number extraction using regex</td></tr>
+                <tr><td>_extract_skills()</td><td>parser</td><td>Skill extraction using keyword matching against skills_db</td></tr>
+                <tr><td>_extract_text_from_pdf()</td><td>parser</td><td>PDFMiner3 pipeline for text extraction</td></tr>
+                <tr><td>pdf_reader()</td><td>App.py</td><td>PDF text extraction for UI display</td></tr>
+                <tr><td>show_pdf()</td><td>App.py</td><td>Display PDF using base64 encoding</td></tr>
+                <tr><td>course_recommender()</td><td>App.py</td><td>Course suggestion UI with slider</td></tr>
+                <tr><td>fetch_yt_video()</td><td>App.py</td><td>YouTube title extraction using oEmbed API</td></tr>
+                <tr><td>insert_data()</td><td>App.py</td><td>Insert data into MySQL database</td></tr>
+                <tr><td>run()</td><td>App.py</td><td>Main Streamlit application function</td></tr>
+            </tbody>
+        </table>
+
+        <h2>📦 10. IMPORTANT VARIABLES & DATA STRUCTURES</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Variable</th>
+                    <th>Type</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>skills_db</td><td>Set</td><td>100+ technical skills for matching</td></tr>
+                <tr><td>ds_keyword, web_keyword...</td><td>List</td><td>Field classification keywords</td></tr>
+                <tr><td>ds_course, web_course...</td><td>List of tuples</td><td>Course recommendations [(name, url), ...]</td></tr>
+                <tr><td>resume_videos</td><td>List</td><td>YouTube resume writing tips URLs</td></tr>
+                <tr><td>interview_videos</td><td>List</td><td>YouTube interview preparation URLs</td></tr>
+                <tr><td>connection</td><td>Object</td><td>MySQL database connection</td></tr>
+                <tr><td>cursor</td><td>Object</td><td>SQL query execution</td></tr>
+                <tr><td>resume_data</td><td>Dictionary</td><td>Extracted info: {name, email, phone, skills, pages, text}</td></tr>
+            </tbody>
+        </table>
+
+        <div class="footer">
+            <h3>🎯 AI Resume Analyzer</h3>
+            <p>Built with Python • Streamlit • spaCy • MySQL • Plotly</p>
+            <p><strong>Developer:</strong> Avi Singh | <a href="https://linkedin.com/in/avi1229">linkedin.com/in/avi1229</a></p>
+            <p style="margin-top: 20px; color: #95a5a6;">© 2025 AI Resume Analyzer Project</p>
+        </div>
+    </div>
+</body>
+</html>
